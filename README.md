@@ -52,10 +52,13 @@ pyinstaller build_exe.spec      # → dist/KEPCO_RPA.exe
 |---|---|---|
 | `KEPCO_RPA_txt` | base64 텍스트 | `certutil -decode KEPCO_RPA.txt KEPCO_RPA.exe` (윈도우 기본) |
 | `KEPCO_RPA_image` | PNG 이미지 | `python exe_image.py decode KEPCO_RPA.png KEPCO_RPA.exe` (파이썬 표준 라이브러리만) |
+| `KEPCO_RPA_source_image` | 전체 소스코드(zip)를 담은 PNG | `python exe_image.py decode KEPCO_RPA_source.png KEPCO_RPA_source.zip` → `python -m zipfile -e KEPCO_RPA_source.zip KEPCO_RPA_source` |
 
 `scripts/exe_image.py` 는 EXE 바이트를 무손실 PNG 픽셀에 담고(`encode`) 되돌린다(`decode`).
 Pillow 등 외부 패키지 없이 동작하도록 표준 라이브러리(zlib)만 쓴다. 자세한 복원 방법은
 PNG 아티팩트에 함께 들어가는 `RESTORE_FROM_IMAGE.txt` 참고.
+소스 PNG는 빌드 시점 커밋의 git 추적 파일 전체(`git archive`)를 zip으로 묶어 같은 방식으로 담는다
+(복원 방법: `RESTORE_SOURCE_FROM_IMAGE.txt`).
 
 ## 개발
 
